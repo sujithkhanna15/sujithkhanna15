@@ -9,7 +9,7 @@ export default defineConfig({
     tailwindcss(),
   ],
   // GitHub Pages deploys to /<repo-name>/
-  base: '/MyPortfolio/',
+  base: '/sujithkhanna15/',
   build: {
     sourcemap: false,
     chunkSizeWarningLimit: 1200,

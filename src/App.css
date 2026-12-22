@@ -1492,3 +1492,266 @@ html, body, #root {
     display: none;
   }
 }
+
+
+/* =============================================
+   VLSI RTL-TO-GDSII HUD
+   ============================================= */
+
+.vlsi-hud {
+  position: fixed;
+  bottom: 1.25rem;
+  left: 1.25rem;
+  z-index: 90;
+  width: 248px;
+  padding: 0.75rem 0.9rem;
+  border-radius: 14px;
+  background: rgba(9, 14, 26, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), inset 0 0 20px rgba(56, 189, 248, 0.05);
+  color: #e2e8f0;
+  font-family: 'Inter', system-ui, sans-serif;
+  pointer-events: auto;
+}
+
+.vlsi-hud--collapsed {
+  width: auto;
+  padding: 0.5rem 0.8rem;
+}
+
+.vlsi-hud__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.vlsi-hud__status {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.vlsi-hud__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #34d399;
+  box-shadow: 0 0 8px #34d399;
+  animation: vlsi-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes vlsi-pulse {
+  0%, 100% { opacity: 0.5; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+
+.vlsi-hud__title {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #67e8f9;
+}
+
+.vlsi-hud__toggle {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #cbd5e1;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.vlsi-hud__toggle:hover {
+  background: rgba(56, 189, 248, 0.18);
+  border-color: rgba(56, 189, 248, 0.45);
+}
+
+.vlsi-hud__body {
+  margin-top: 0.65rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.vlsi-hud__stage {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.vlsi-hud__stage-id {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #a78bfa;
+  background: rgba(124, 58, 237, 0.18);
+  border: 1px solid rgba(167, 139, 250, 0.35);
+  border-radius: 6px;
+  padding: 0.2rem 0.4rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.vlsi-hud__stage-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.vlsi-hud__stage-name {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #f8fafc;
+  letter-spacing: 0.04em;
+}
+
+.vlsi-hud__stage-tool {
+  font-size: 0.68rem;
+  color: #94a3b8;
+}
+
+.vlsi-hud__pipeline {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 3px;
+}
+
+.vlsi-hud__pip {
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.22);
+  transition: background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.vlsi-hud__pip--active {
+  background: linear-gradient(90deg, #38bdf8, #a78bfa);
+  box-shadow: 0 0 6px rgba(56, 189, 248, 0.55);
+}
+
+.vlsi-hud__modes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.35rem;
+}
+
+.vlsi-hud__mode-btn {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 7px;
+  padding: 0.3rem 0.25rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #94a3b8;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.vlsi-hud__mode-btn:hover {
+  color: #f8fafc;
+  border-color: rgba(56, 189, 248, 0.4);
+}
+
+.vlsi-hud__mode-btn--active {
+  background: rgba(56, 189, 248, 0.18);
+  border-color: #38bdf8;
+  color: #67e8f9;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.2);
+}
+
+.vlsi-hud__telemetry {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.64rem;
+  color: #64748b;
+  letter-spacing: 0.03em;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  padding-top: 0.4rem;
+}
+
+@media (max-width: 768px) {
+  .vlsi-hud {
+    bottom: 0.75rem;
+    left: 0.75rem;
+    width: 215px;
+    padding: 0.6rem 0.75rem;
+  }
+}
+
+.vlsi-hud__auto-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #94a3b8;
+  height: 22px;
+  padding: 0 0.4rem;
+  border-radius: 6px;
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.vlsi-hud__auto-btn--active {
+  background: rgba(52, 211, 153, 0.18);
+  border-color: rgba(52, 211, 153, 0.55);
+  color: #34d399;
+}
+
+.vlsi-hud__macro {
+  width: 100%;
+  text-align: left;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 8px;
+  padding: 0.42rem 0.55rem;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.vlsi-hud__macro:hover {
+  border-color: rgba(56, 189, 248, 0.45);
+  background: rgba(30, 41, 59, 0.8);
+}
+
+.vlsi-hud__macro-top {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.vlsi-hud__macro-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.vlsi-hud__macro-name {
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: #e2e8f0;
+  letter-spacing: 0.05em;
+  flex: 1;
+}
+
+.vlsi-hud__macro-cycle {
+  font-size: 0.68rem;
+  color: #64748b;
+}
+
+.vlsi-hud__macro-metric {
+  font-size: 0.62rem;
+  color: #94a3b8;
+  padding-left: 0.65rem;
+}

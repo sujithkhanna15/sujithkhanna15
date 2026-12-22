@@ -18,11 +18,11 @@ const NAV_ITEMS = [
   { label: 'Summary', offset: 0.1 },
   { label: 'Education', offset: 0.2 },
   { label: 'Skills', offset: 0.3 },
-  { label: 'Internship', offset: 0.4 },
+  { label: 'Experience', offset: 0.4 },
   { label: 'Projects', offset: 0.5 },
   { label: 'Publications', offset: 0.7 },
   { label: 'Certificates', offset: 0.8 },
-  { label: 'Activities', offset: 0.9 },
+  { label: 'Interests', offset: 0.9 },
   { label: 'Contact', offset: 1.0 },
 ]
 
@@ -88,8 +88,7 @@ export default function Navbar() {
         tabIndex={0}
         style={{ display: 'flex', alignItems: 'flex-start', gap: '1px' }}
       >
-        <span className="navbar__logo-accent">M</span>
-        <sup className="navbar__logo-sup" style={{ fontSize: '0.65em', color: '#a78bfa', marginTop: '0.12em' }}>2</sup>
+        <span className="navbar__logo-accent">SK</span>
       </a>
 
       {/* Desktop nav links */}

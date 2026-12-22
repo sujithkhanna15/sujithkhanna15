@@ -7,6 +7,7 @@ import {
   PerformanceMonitor,
 } from '@react-three/drei'
 import FloatingModel from './FloatingModel'
+import type { VlsiViewMode } from '../data/vlsiChipData'
 import ContentOverlay from './ContentOverlay'
 import ScrollCapture from './ScrollCapture'
 
@@ -28,7 +29,13 @@ function SceneFallback() {
   )
 }
 
-export default function Scene() {
+export default function Scene({
+  viewMode = 'assembled',
+  activeMacroIndex = null,
+}: {
+  viewMode?: VlsiViewMode
+  activeMacroIndex?: number | null
+}) {
   const [dpr, setDpr] = useState(1.5)
   const [degraded, setDegraded] = useState(false)
 
@@ -91,7 +98,11 @@ export default function Scene() {
         <ScrollCapture />
         <Suspense fallback={<SceneFallback />}>
           {/* 3D objects — pass degraded flag for adaptive quality */}
-          <FloatingModel degraded={degraded} />
+          <FloatingModel
+            degraded={degraded}
+            viewMode={viewMode}
+            activeMacroIndex={activeMacroIndex}
+          />
         </Suspense>
         {/* HTML content — rendered as native DOM inside the scroll container */}
         <Scroll html style={{ width: '100%' }}>

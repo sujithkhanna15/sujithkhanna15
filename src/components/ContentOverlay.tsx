@@ -44,9 +44,16 @@ export default function ContentOverlay() {
         style={{ top: sectionTop(0.0) }}
       >
         <div className="overlay-hero">
-          <p className="overlay-hero__label">WELCOME — I'M</p>
+          <p className="overlay-hero__label">BANGALORE, INDIA</p>
           <h1 className="overlay-hero__title">{hero.name}</h1>
           <p className="overlay-hero__role">{hero.subtitle}</p>
+          <div className="overlay-hero__links" style={{ marginTop: '0.6rem', marginBottom: '0.4rem' }}>
+            {hero.highlights.map((item) => (
+              <span key={item} className="skill-pill" style={{ fontSize: '0.72rem' }}>
+                {item}
+              </span>
+            ))}
+          </div>
           <p className="overlay-hero__subtitle">Scroll down to explore ↓</p>
 
           <div className="overlay-hero__links">
@@ -73,6 +80,11 @@ export default function ContentOverlay() {
         <div className="overlay-section">
           <h2 className="overlay-section__heading">Professional Summary</h2>
           <p className="summary-text">{hero.summary}</p>
+          <ul className="project-detail-desc" style={{ marginTop: '1rem' }}>
+            {hero.summaryPillars.map((pillar, i) => (
+              <li key={i}>{pillar}</li>
+            ))}
+          </ul>
         </div>
       </div>
 
@@ -91,7 +103,11 @@ export default function ContentOverlay() {
                   <span className="edu-card__period">{edu.period}</span>
                 </div>
                 <p className="edu-card__institution">{edu.institution}</p>
-                <p className="edu-card__cgpa">CGPA: {edu.cgpa}</p>
+                {edu.focus && (
+                  <p className="edu-card__cgpa" style={{ color: '#94a3b8', fontWeight: 400 }}>
+                    {edu.focus}
+                  </p>
+                )}
               </div>
             ))}
           </div>
@@ -129,7 +145,7 @@ export default function ContentOverlay() {
       >
         <div className="overlay-section">
           <div className="overlay-section__header-sticky">
-            <h2 className="overlay-section__heading">Internship</h2>
+            <h2 className="overlay-section__heading">Professional Experience</h2>
           </div>
           <AnimatePresence mode="wait">
             {selectedInternshipId === null ? (
@@ -174,7 +190,7 @@ export default function ContentOverlay() {
                         scrollToOffset(0.4)
                       }}
                     >
-                      ← Back to Internships
+                      ← Back to Experience
                     </button>
                     <div
                       className="project-detail-card"
@@ -420,7 +436,9 @@ export default function ContentOverlay() {
                   <h3 className="cert-card__title">{cert.title}</h3>
                   <div className="cert-card__meta">
                     <span className="cert-card__org">{cert.organization}</span>
-                    <span className="cert-card__year">{cert.period ?? cert.year}</span>
+                    {(cert.period ?? cert.year) && (
+                      <span className="cert-card__year">{cert.period ?? cert.year}</span>
+                    )}
                   </div>
                 </div>
                 <p className="cert-card__desc">{cert.description}</p>
@@ -436,7 +454,7 @@ export default function ContentOverlay() {
         style={{ top: sectionTop(0.9) }}
       >
         <div className="overlay-section">
-          <h2 className="overlay-section__heading">Extracurricular Activities</h2>
+          <h2 className="overlay-section__heading">Areas of Interest</h2>
           <div className="overlay-extras">
             {extracurriculars.map((item, i) => (
               <div key={i} className="extra-pill">
@@ -458,36 +476,40 @@ export default function ContentOverlay() {
             Feel free to reach out via the form below or any of the platforms!
           </p>
 
-          {/* Contact Form — submits to Google Forms */}
+          {/* Contact Form — opens default email client */}
           <form
             className="contact-form"
-            action="https://docs.google.com/forms/d/e/1FAIpQLScrQLZueXpVLedA39XWvMinUvAo9ngt-y4-nnH3MzP-arpj7g/formResponse"
-            method="POST"
-            target="hidden_iframe"
             onSubmit={(e) => {
+              e.preventDefault()
               const form = e.currentTarget
-              setTimeout(() => {
-                form.reset()
-                const status = form.querySelector('.form-status') as HTMLElement
-                if (status) {
-                  status.textContent = 'Message sent successfully!'
-                  status.style.opacity = '1'
-                  setTimeout(() => { status.style.opacity = '0' }, 3000)
-                }
-              }, 500)
+              const data = new FormData(form)
+              const name = String(data.get('name') ?? '')
+              const email = String(data.get('email') ?? '')
+              const phone = String(data.get('phone') ?? '')
+              const subject = String(data.get('subject') ?? 'Portfolio Inquiry')
+              const message = String(data.get('message') ?? '')
+              const body = `Name: ${name}\nEmail: ${email}\nPhone: ${phone}\n\n${message}`
+              window.location.href = `mailto:sujithkhanna15@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+              form.reset()
+              const status = form.querySelector('.form-status') as HTMLElement
+              if (status) {
+                status.textContent = 'Opening your email client...'
+                status.style.opacity = '1'
+                setTimeout(() => { status.style.opacity = '0' }, 3000)
+              }
             }}
           >
             <div className="contact-form__row">
               <input
                 type="text"
-                name="entry.1873492433"
+                name="name"
                 placeholder="Full Name"
                 required
                 className="contact-form__input"
               />
               <input
                 type="email"
-                name="entry.1766761888"
+                name="email"
                 placeholder="Email Address"
                 required
                 className="contact-form__input"
@@ -496,21 +518,21 @@ export default function ContentOverlay() {
             <div className="contact-form__row">
               <input
                 type="tel"
-                name="entry.595552444"
+                name="phone"
                 placeholder="Phone Number"
                 required
                 className="contact-form__input"
               />
               <input
                 type="text"
-                name="entry.1879462701"
+                name="subject"
                 placeholder="Subject"
                 required
                 className="contact-form__input"
               />
             </div>
             <textarea
-              name="entry.1465470649"
+              name="message"
               rows={4}
               placeholder="Your Message"
               required
@@ -520,10 +542,9 @@ export default function ContentOverlay() {
               <button type="submit" className="contact-form__submit">
                 Send Message →
               </button>
-              <span className="form-status" style={{ opacity: 0 }}>Message sent!</span>
+              <span className="form-status" style={{ opacity: 0 }}>Opening your email client...</span>
             </div>
           </form>
-          <iframe name="hidden_iframe" id="hidden_iframe" style={{ display: 'none' }} title="form-target" />
 
           {/* Social Links */}
           <div className="overlay-contact__links">
@@ -539,7 +560,7 @@ export default function ContentOverlay() {
               </a>
             ))}
           </div>
-          <p className="overlay-contact__footer">© 2026 {hero.name}</p>
+          <p className="overlay-contact__footer">© 2026 {hero.name} • {hero.location}</p>
         </div>
       </div>
     </>

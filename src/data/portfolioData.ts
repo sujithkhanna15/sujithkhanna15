@@ -1,11 +1,11 @@
 /**
- * portfolioData.ts — Central data store for the portfolio.
+ * portfolioData.ts — Central data store for Sujith Khanna M's portfolio.
  *
- * Updated with the latest resume details:
- *   - Hero, Education, Technical Skills
- *   - Internships (Samsung PRISM, EMERTXE)
- *   - Projects (FPGA PID Robot, PixelStream FPGA, Arbiter, CLA Adder, Smart Waste)
- *   - Certifications & Publications
+ * Covers:
+ *   - Hero, Profile Highlights, Education, Technical Skills
+ *   - Professional Experience (Wabtec Corporation, City Union Bank)
+ *   - Projects (CAN Bus Anomaly Detection, OSAT Predictive AI, GAN Accelerator, TinyML Power Management)
+ *   - Publications, Certificates & Areas of Interest
  */
 
 /* ---------- Types ---------- */
@@ -49,7 +49,7 @@ export interface Certificate {
   id: string
   title: string
   organization: string
-  year: number
+  year?: number
   period?: string
   description: string
 }
@@ -65,6 +65,7 @@ export interface Education {
   institution: string
   period: string
   cgpa: string
+  focus?: string
 }
 
 export interface SkillCategory {
@@ -79,34 +80,39 @@ export interface Extracurricular {
 /* ---------- Hero / Personal ---------- */
 
 export const hero = {
-  name: 'M. Madhumitha',
-  subtitle: 'Electronics & Communication Engineer',
+  name: 'Sujith Khanna M',
+  subtitle: 'M.Tech VLSI & Embedded Systems Student',
+  location: 'Bangalore, India',
+  highlights: [
+    'RTL-to-GDSII Flow',
+    'FPGA & SoC Acceleration',
+    'Edge AI & TinyML',
+    'Python EDA Automation',
+  ],
   summary:
-    'Undergraduate in Electronics & Communication Engineering with experience in embedded systems, FPGA based design, digital systems, interfacing with sensors, and real time hardware design. Experience with Embedded C, Verilog RTL, SystemVerilog, micro-controllers, FPGA prototyping and HW/SW integration, electronics product development, design and validation. Passionate about building reliable embedded and digital hardware solutions for an electronic product.',
+    'M.Tech graduate researcher at SRM Institute of Science & Technology with hands-on experience in RTL architecture, open-source RTL-to-GDSII silicon implementation, FPGA acceleration, and hardware–software co-design. Skilled in Verilog HDL, Python-based engineering automation, and EDA toolchains (Cadence Innovus, OpenROAD, Yosys, Vivado), with a strong focus on AI-integrated silicon design and intelligent hardware systems.',
+  summaryPillars: [
+    'RTL Design & Open-Source ASIC Flow (Yosys, ABC, OpenROAD, KLayout)',
+    'FPGA Acceleration & SoC Co-Design (Xilinx Vivado, Vitis HLS, Zynq-7000)',
+    'Edge AI & TinyML Optimization (PyTorch, TensorFlow Lite Micro, INT8)',
+    'Python Engineering Automation & Intelligent Agent Workflows',
+  ],
 }
 
 /* ---------- Social Links ---------- */
 
 export const socialLinks: SocialLink[] = [
   {
-    label: 'LinkedIn',
-    url: 'https://www.linkedin.com/in/madhumitha-m24/',
-  },
-  {
-    label: 'GitHub',
-    url: 'https://github.com/madhumitha-m24',
-  },
-  {
     label: 'Email',
-    url: 'mailto:m.madhumitha2403@gmail.com',
+    url: 'mailto:sujithkhanna15@gmail.com',
   },
   {
     label: 'Phone',
-    url: 'tel:+916364201824',
+    url: 'tel:+918778341433',
   },
   {
-    label: 'Instagram',
-    url: 'https://instagram.com/madhu_2403_',
+    label: 'LinkedIn',
+    url: 'https://www.linkedin.com/search/results/all/?keywords=Sujith%20Khanna%20M',
   },
 ]
 
@@ -114,25 +120,20 @@ export const socialLinks: SocialLink[] = [
 
 export const education: Education[] = [
   {
+    id: 'mtech',
+    degree: 'M. Tech — VLSI & Embedded Systems',
+    institution: 'SRM Institute of Science & Technology, Tiruchirappalli',
+    period: '2025 – 2027',
+    cgpa: '',
+    focus: 'Core Focus: RTL Architecture, ASIC Physical Implementation, FPGA SoC Acceleration & Edge AI Hardware.',
+  },
+  {
     id: 'btech',
-    degree: 'B.Tech in Electronics & Communication Engineering',
-    institution: 'Amrita Vishwa Vidyapeetham, Kasavanahalli, Bengaluru, India',
-    period: '2023 – Present',
-    cgpa: '8.07 / 10',
-  },
-  {
-    id: 'pu',
-    degree: 'PU Education (Central Board of Secondary Education)',
-    institution: 'Sri Chaitanya PU College, Horamavu, Bengaluru, India',
-    period: 'May 2023',
-    cgpa: '7.36 / 10',
-  },
-  {
-    id: 'secondary',
-    degree: 'Secondary Education (Central Board of Secondary Education)',
-    institution: 'New Baldwin International School, Ramamurthy Nagar, Bengaluru, India',
-    period: 'March 2021',
-    cgpa: '8.73 / 10',
+    degree: 'B. Tech — EEE (Specialization in Smart Grid & Electric Vehicles)',
+    institution: 'SASTRA Deemed University, Thanjavur',
+    period: '2020 – 2024',
+    cgpa: '',
+    focus: 'Core Focus: Smart Grid Systems, Electric Vehicle Architectures, Power Electronics & Control Systems.',
   },
 ]
 
@@ -140,71 +141,69 @@ export const education: Education[] = [
 
 export const technicalSkills: SkillCategory[] = [
   {
-    category: 'Programming',
-    skills: ['Embedded C', 'C', 'Basic Python'],
+    category: 'VLSI & EDA Tools',
+    skills: ['Cadence Innovus', 'OpenROAD', 'Yosys', 'ABC', 'KLayout', 'RTL-to-GDSII'],
   },
   {
-    category: 'Digital Design & VLSI',
-    skills: ['Verilog (RTL Design)', 'SystemVerilog (Basics)', 'Digital Logic Design', 'FPGA Prototyping'],
+    category: 'Programming & HDL',
+    skills: ['Verilog HDL', 'Python', 'C++'],
   },
   {
-    category: 'FPGA Platforms',
-    skills: ['Basys-3', 'Artix-7'],
+    category: 'FPGA Design & SoC',
+    skills: ['Xilinx Vivado', 'Vitis HLS', 'Zynq-7000 SoC', 'Custom IP Integration'],
   },
   {
     category: 'Embedded Systems',
-    skills: ['STM32 (ARM Cortex-M)', 'ESP32', 'Bare-Metal Programming', 'Real-Time Systems'],
-  },
-  {
-    category: 'Peripheral Interfacing',
-    skills: ['Sensor Interfacing', 'GPIO', 'ADC', 'PWM', 'Timers', 'Motor Control'],
+    skills: ['STM32', 'ARM', 'Keil µVision', 'Low-Power Modes'],
   },
   {
     category: 'Communication Protocols',
-    skills: ['UART (Hands-on)', 'SPI (Basics)', 'I2C (Basics)'],
+    skills: ['UART', 'SPI', 'TCP/IP', 'CAN Bus'],
+  },
+  {
+    category: 'AI & Hardware Integration',
+    skills: ['PyTorch', 'TinyML', 'TensorFlow Lite Micro', 'GANs'],
   },
   {
     category: 'Development Tools',
-    skills: ['STM32CubeIDE', 'Vivado', 'Arduino IDE', 'MATLAB / Simulink', 'Keil', 'Proteus', 'Cadence Virtuoso'],
-  },
-  {
-    category: 'Core Concepts',
-    skills: ['Microcontrollers', 'Embedded Systems', 'Digital Electronics', 'Control Systems'],
+    skills: ['Linux', 'Git', 'GitLab', 'VS Code'],
   },
 ]
 
-/* ---------- Internships ---------- */
+/* ---------- Professional Experience ---------- */
 
 export const internships: Internship[] = [
   {
-    id: 'samsung-prism',
-    title: 'FPGA-Based Adaptive PID Control with Real-Time Disturbance Rejection',
-    company: 'Samsung PRISM',
-    role: 'Virtual Intern',
-    period: 'Dec 2025 - May 2026',
+    id: 'wabtec-intern',
+    title: 'Engineering Intern – Trip Optimizer',
+    company: 'Wabtec Corporation • Bangalore',
+    role: 'Engineering Intern',
+    period: 'June 2026 – Present',
     year: 2026,
     description: [
-      'Worked on FPGA-Based Adaptive PID Control with Real-Time Disturbance Rejection using Verilog.',
-      'Developed control logic for an autonomous mobile robot with sensor feedback and motor control.',
-      'Studied the Integration of ESP32-based wireless interface for remote speed control and robot interaction.',
+      'Designed and developed a Python-based desktop application to automate software deployment for Trip Optimizer, replacing a largely manual process with a streamlined workflow.',
+      'Integrated software package transfer, extraction, installation, and configuration selection into a unified automation application.',
+      'Simplified simulator software loading operations into a few user-driven steps, standardizing provisioning and minimizing manual configuration errors.',
+      'Demonstrated the automation tool to the Company President, receiving strong appreciation and directive for immediate integration across all simulator systems.',
+      'Projected to save approximately 600 hours of manual loading effort across simulator platforms while accelerating engineering turnaround.',
+      'Exploring and developing an AI agent for the Trip Optimizer platform to support intelligent engineering workflows.',
     ],
-    techStack: ['Verilog', 'FPGA', 'Adaptive PID', 'ESP32', 'Sensor Feedback', 'Motor Control'],
-    domain: 'VLSI',
+    techStack: ['Python', 'Desktop Automation', 'Simulator Provisioning', '~600 Hrs Saved', 'AI Agent', 'Trip Optimizer'],
+    domain: 'Embedded',
   },
   {
-    id: 'emertxe-embedded',
-    title: 'Real-Time EV Dashboard and ADAS Warning System',
-    company: 'EMERTXE',
-    role: 'Embedded Systems Intern',
-    period: 'June - July 2026',
-    year: 2026,
+    id: 'city-union-bank',
+    title: 'Relationship Manager',
+    company: 'City Union Bank • Chennai',
+    role: 'Relationship Manager',
+    period: 'August 2024 – January 2025',
+    year: 2024,
     description: [
-      'Developed a Real-Time EV Dashboard and ADAS Warning System using STM32F103C8T6.',
-      'Implemented embedded firmware using Embedded C, ADC, timers, UART, PWM, and sensor interfacing.',
-      'Implemented EV dynamics, monitoring, obstacle detection, fault handling, and ADAS warnings system.',
+      'Managed retail and business banking client portfolios in Chennai, driving customer acquisition and relationship retention.',
+      'Coordinated cross-functional banking operations, account onboarding, and financial product advisory.',
     ],
-    techStack: ['STM32F103C8T6', 'Embedded C', 'ADC', 'Timers', 'UART', 'PWM', 'ADAS'],
-    domain: 'Embedded',
+    techStack: ['Client Portfolio Management', 'Financial Advisory', 'Operations'],
+    domain: 'Digital',
   },
 ]
 
@@ -212,69 +211,77 @@ export const internships: Internship[] = [
 
 export const projects: Project[] = [
   {
-    id: 'fpga-pid-robot',
-    title: 'FPGA-Based Autonomous Mobile Robot with Adaptive PID Control',
-    period: 'May 2026',
+    id: 'can-bus-anomaly',
+    title: 'Design and Physical Implementation of a Hardware-Based CAN Bus Anomaly Detection Engine for Automotive ECUs',
+    period: 'RTL-to-GDSII',
     year: 2026,
     description: [
-      'Autonomous mobile robot using a Basys-3 FPGA, ESP32, ultrasonic sensors, and L298N motor driver.',
-      'Implemented adaptive PID-based closed-loop motor control and sensor-based obstacle detection.',
-      'Successfully integrated motor PWM control, and wireless speed control through an ESP32-based interface.',
+      'Designed a hardware-based CAN traffic monitoring engine in Verilog HDL to detect message flooding, communication timeouts, and unknown ECU identifiers.',
+      'Executed an open-source RTL-to-GDSII design flow using Yosys, ABC, OpenROAD, and KLayout—covering RTL synthesis, technology mapping, physical implementation, and layout generation.',
+      'Achieved 260 mapped cells, 73 flip-flops, and zero final detailed routing violations.',
     ],
-    techStack: ['Basys-3 FPGA', 'ESP32', 'Adaptive PID', 'Ultrasonic Sensors', 'L298N', 'Motor PWM'],
+    techStack: ['Verilog HDL', 'Yosys', 'ABC', 'OpenROAD', 'KLayout'],
+    domain: 'VLSI',
+  },
+  {
+    id: 'osat-predictive-ai',
+    title: 'Stage Aware Predictive AI with FPGA Realised Pre-Packaging Fault Elimination in OSAT',
+    period: 'FPGA + AI',
+    year: 2026,
+    description: [
+      'Developed an AI-based OSAT pre-packaging fault detection framework achieving 94.2% classification accuracy.',
+      'Implemented FPGA-ready fault classification logic in Verilog HDL using Xilinx Vivado, achieving simulation accuracy with low hardware resource utilization.',
+    ],
+    techStack: ['Python', 'Verilog', 'Xilinx Vivado'],
+    domain: 'ML',
+  },
+  {
+    id: 'gan-zynq-accelerator',
+    title: 'Design and Implementation of a GAN Inference Accelerator Using a Zynq FPGA SoC',
+    period: 'Zynq-7000 SoC',
+    year: 2026,
+    description: [
+      'Developed a GAN inference accelerator on a Xilinx Zynq-7000 FPGA SoC using Vivado and custom IP integration.',
+      'Implemented PyTorch GAN inference in RTL, demonstrating practical hardware–software co-design for Edge AI workloads.',
+    ],
+    techStack: ['PyTorch', 'Verilog', 'Xilinx Vivado', 'Zynq-7000'],
+    domain: 'VLSI',
+  },
+  {
+    id: 'tinyml-power-management',
+    title: 'AI Assisted Dynamic Power Management in Embedded System using TinyML',
+    period: 'Edge AI / STM32',
+    year: 2026,
+    description: [
+      'Developed a TinyML-based dynamic power management system for STM32 microcontrollers, achieving ~97% accuracy in predicting Active, Sleep, and Stop modes.',
+      'Deployed the model using TensorFlow Lite Micro with INT8 quantization, achieving a ~3.5 KB model footprint for memory-efficient edge inference.',
+    ],
+    techStack: ['Python', 'TensorFlow Lite Micro', 'STM32', 'INT8 Quantization'],
     domain: 'Embedded',
   },
   {
-    id: 'pixelstream-fpga',
-    title: 'PixelStream FPGA',
-    period: 'April 2026',
-    year: 2026,
+    id: 'ilc-hybrid-microgrid',
+    title: 'Interlinking Converter for Hybrid Microgrid',
+    period: 'B.Tech • Smart Grid',
+    year: 2024,
     description: [
-      'Designed a dual-clock asynchronous FIFO in Verilog using Gray-code pointers for reliable clock-domain crossing.',
-      'Near-full/Near-empty monitoring, predictive overflow detection, and packet-error handling for real-time data.',
-      'Gained hands-on experience in asynchronous FIFO design, clock-domain crossing, and real-time data transfer.',
+      'Developed an interlinking converter (ILC) for enhanced power transfer between AC and DC grids in hybrid microgrids.',
+      'Improved power transfer reliability during islanded operation of the microgrid system.',
     ],
-    techStack: ['Verilog', 'FPGA', 'Asynchronous FIFO', 'Gray-Code Pointers', 'CDC', 'Vivado'],
-    domain: 'VLSI',
+    techStack: ['Hybrid Microgrid', 'Interlinking Converter (ILC)', 'AC/DC Power Transfer', 'Islanded Control'],
+    domain: 'Analog',
   },
   {
-    id: 'interleaved-arbiter',
-    title: 'Interleaved Round-Robin Arbiter',
-    period: 'April 2026',
-    year: 2026,
+    id: 'cnn-action-detection',
+    title: 'CNN Framework for Advanced Real-time Action Detection System',
+    period: 'B.Tech • Computer Vision',
+    year: 2024,
     description: [
-      'Designed a multi-requestor round-robin arbiter in SystemVerilog with dynamic priority rotation and one-hot grant.',
-      'Developed a self-checking verification environment with driver, monitor, and scoreboard to validate arbitration.',
-      'Gained practical experience in RTL design, arbitration logic, and functional verification using SystemVerilog.',
+      'Developed a CNN-based action detection system for monitoring worker activities in an industrial assembly line.',
+      'Classified operations including screwing, gluing, and panel fitting.',
     ],
-    techStack: ['SystemVerilog', 'RTL Design', 'Dynamic Priority Rotation', 'Scoreboard Verification', 'Arbitration Logic'],
-    domain: 'VLSI',
-  },
-  {
-    id: 'cla-adder',
-    title: '8-bit Carry Look-Ahead Adder',
-    period: 'November 2025',
-    year: 2025,
-    description: [
-      'Designed dynamic comparator using CLA architecture in 45nm CMOS technology in Cadence.',
-      'Achieved optimized delay of 5.23 ns with low power consumption.',
-      'Mastered custom IC design flow, transistor-level simulation, and timing analysis.',
-    ],
-    techStack: ['Cadence Virtuoso', '45nm CMOS', 'CLA Architecture', 'Dynamic Comparator', 'Timing Analysis'],
-    domain: 'VLSI',
-  },
-  {
-    id: 'smart-waste',
-    title: 'ARM Cortex-M4 Based Smart Waste Segregation System',
-    period: 'May 2026',
-    year: 2026,
-    description: [
-      'Developed a smart waste segregation system using STM32F446RE ARM Cortex-M4 microcontroller.',
-      'Integrated IR, moisture, and inductive proximity sensors with servo and stepper motors for automatic sorting.',
-      'Successfully achieved automated real-time waste segregation through embedded sensor and motor-driven control.',
-    ],
-    techStack: ['STM32F446RE', 'ARM Cortex-M4', 'Embedded C', 'Sensors', 'Servo & Stepper Motors'],
-    domain: 'Embedded',
+    techStack: ['Python', 'CNN', 'Computer Vision', 'Real-Time Action Detection'],
+    domain: 'ML',
   },
 ]
 
@@ -282,14 +289,25 @@ export const projects: Project[] = [
 
 export const publications: Publication[] = [
   {
-    id: 'diabetes-iitcee',
-    title: 'Imbalance-Aware ML for Multiclass Classification of Diabetes Data',
-    conference: 'IITCEE 2026 (IEEE)',
-    period: 'January 2026',
+    id: 'osat-fault-elimination',
+    title: 'Stage Aware Predictive AI with FPGA Realized Pre-Packaging Fault Elimination in OSAT',
+    conference: 'FPGA & OSAT Predictive AI',
+    period: '09/2026',
     year: 2026,
     description: [
-      'Published at IITCEE 2026 (IEEE); proposed an optimized ensemble ML framework using Random Forest and XGBoost with ADASYN/SMOTE oversampling for multiclass diabetes prediction across two clinical datasets.',
-      'Benchmarked eight classifiers achieving 99.41% accuracy, precision, recall, and F1-score on the stacking model.',
+      'Proposed a stage-aware predictive AI framework for pre-packaging fault elimination in OSAT manufacturing pipelines (94.2% classification accuracy).',
+      'Realized hardware-efficient fault classification in Verilog HDL on Xilinx Vivado with low FPGA resource utilization.',
+    ],
+  },
+  {
+    id: 'stm32-face-recognition',
+    title: 'Neural-Network-Free Face Recognition on STM32 using a Lightweight Embedded Vision Framework',
+    conference: 'Embedded Vision & Edge Systems',
+    period: '05/2026',
+    year: 2026,
+    description: [
+      'Designed a neural-network-free face recognition pipeline tailored for resource-constrained STM32 microcontrollers.',
+      'Demonstrated lightweight embedded vision inference without deep neural network compute or memory overhead.',
     ],
   },
 ]
@@ -298,32 +316,71 @@ export const publications: Publication[] = [
 
 export const certificates: Certificate[] = [
   {
-    id: 'rtl-soc-signoff',
-    title: 'Bootcamp: RTL, IP Integration, and SoC Signoff',
-    organization: 'RTL & SoC Signoff Bootcamp',
-    period: 'July 2026',
-    year: 2026,
-    description: 'Hands-on exposure to RTL design, IP integration, and SoC signoff methodologies.',
+    id: 'rtl-odyssey-cadence',
+    title: 'RTL Odyssey: Voyage to Silicon via CADENCE with 90nm TechLib',
+    organization: 'SASTRA University',
+    description: 'Hands-on RTL-to-silicon ASIC design flow using Cadence EDA tools with 90nm TechLib.',
   },
   {
-    id: 'ml-matlab',
-    title: 'Machine Learning using MATLAB',
-    organization: 'MathWorks',
-    period: 'February 2025',
-    year: 2025,
-    description: 'Covered supervised and unsupervised learning techniques applied using MATLAB toolboxes.',
+    id: 'vlsi-rtl-to-gds',
+    title: 'VLSI Design Flow RTL to GDS',
+    organization: 'ChipXpert',
+    description: 'End-to-end VLSI physical design flow covering RTL synthesis through GDSII layout generation.',
+  },
+  {
+    id: 'vlsi-nielit',
+    title: 'VLSI For Beginners',
+    organization: 'NIELIT Calicut',
+    description: 'Foundational concepts in VLSI design, digital hardware architecture, and HDL workflows.',
+  },
+  {
+    id: 'embedded-nielit',
+    title: 'Embedded For Beginners',
+    organization: 'NIELIT Calicut',
+    description: 'Foundational embedded systems programming, microcontroller architecture, and peripheral interfacing.',
+  },
+  {
+    id: 'ris-srmist',
+    title: 'Enhancing Wireless Coverage with Reconfigurable Intelligent Surfaces',
+    organization: 'SRMIST',
+    description: 'Technical certification on Reconfigurable Intelligent Surfaces (RIS) for wireless coverage enhancement.',
+  },
+  {
+    id: 'ml-python-udemy',
+    title: 'ML with Python',
+    organization: 'UDEMY',
+    description: 'Supervised and unsupervised machine learning algorithms and pipelines implemented in Python.',
+  },
+  {
+    id: 'solar-cells-coursera',
+    title: 'Introduction to Solar Cells',
+    organization: 'COURSERA',
+    description: 'Fundamentals of photovoltaic device physics and solar cell engineering.',
+  },
+  {
+    id: 'inplant-southern-railway',
+    title: 'Inplant Training at Southern Railway, Golden Rock Workshop',
+    organization: 'Southern Railway',
+    description: 'Industrial inplant training at Golden Rock Workshop, Southern Railway.',
+  },
+  {
+    id: 'creative-problem-solving',
+    title: 'Creative Problem solving, logical and critical thinking',
+    organization: 'UDEMY',
+    description: 'Structured problem solving, logical reasoning, and analytical decision-making.',
   },
 ]
 
-/* ---------- Extracurricular Activities ---------- */
+/* ---------- Areas of Interest ---------- */
 
 export const extracurriculars: Extracurricular[] = [
-  { activity: 'Active Executive - JIDO Industrial Automation Club' },
-  { activity: 'Organized Technical Workshops & Events' },
-  { activity: 'Badminton' },
-  { activity: 'Chess' },
-  { activity: 'Drawing' },
-  { activity: 'Music' },
+  { activity: 'AI Agents for EDA & Engineering Workflows' },
+  { activity: 'Agentic VLSI Design & Verification' },
+  { activity: 'Digital IC Design & RTL Architecture' },
+  { activity: 'ASIC RTL-to-GDSII Implementation' },
+  { activity: 'FPGA & SoC Acceleration' },
+  { activity: 'Hardware–Software Co-Design' },
+  { activity: 'AI-Driven Hardware & Edge Inference' },
 ]
 
 /* ---------- Domain colors (for card accents) ---------- */

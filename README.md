@@ -1,6 +1,6 @@
-# M. Madhumitha - Interactive 3D Digital Portfolio
+# Sujith Khanna M - Interactive 3D VLSI & Embedded Systems Portfolio
 
-A premium, interactive digital portfolio showcasing the academic achievements, technical projects, publications, and certifications of M. Madhumitha, a student in Electronics and Communication Engineering with a specialization in VLSI Design and Embedded Systems Engineering.
+A premium, interactive 3D digital portfolio showcasing the academic achievements, RTL-to-GDSII projects, FPGA/SoC accelerators, publications, and certifications of Sujith Khanna M (M.Tech in VLSI & Embedded Systems).
 
 This web application features a responsive 3D particle-driven background environment, smooth scroll-synchronized model interpolation, custom reactive cursor trails, glassmorphic UI components, and real-time client-side performance monitoring.
 

@@ -50,8 +50,8 @@ export default function Preloader() {
             transition={{ delay: 0.2, duration: 0.6 }}
           >
             <div className="preloader__logo" style={{ display: 'flex', alignItems: 'flex-start', gap: '2px' }}>
-              <span className="preloader__logo-letter" style={{ animationDelay: '0s' }}>M</span>
-              <sup className="preloader__logo-sup" style={{ fontSize: '0.55em', color: '#a78bfa', alignSelf: 'flex-start', marginTop: '0.3em' }}>2</sup>
+              <span className="preloader__logo-letter" style={{ animationDelay: '0s' }}>S</span>
+              <span className="preloader__logo-letter" style={{ animationDelay: '0.15s', color: '#a78bfa' }}>K</span>
             </div>
 
             <motion.p
